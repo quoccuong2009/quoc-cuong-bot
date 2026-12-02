@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#102440">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quốc Cường Bot">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="manifest.json">
+
+<title>QUỐC CƯỜNG BOT</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)) 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: white;
+  background: linear-gradient(145deg,#071426,#123b69,#071426);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 500px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  padding: 16px 10px;
+}
+
+.logo { font-size: 42px; }
+
+h1 {
+  font-size: 25px;
+  margin: 8px 0;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #9fcaff;
+  font-size: 12px;
+}
+
+.install-tip {
+  background: rgba(34, 199, 140, 0.14);
+  border: 1px solid #22c78c;
+  color: #b8ffe5;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.panel {
+  background: rgba(15,35,62,.95);
+  border: 1px solid #31577e;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 20px #0005;
+}
+
+h3 {
+  margin: 0 0 14px;
+  color: #80c3ff;
+}
+
+button, .upload {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 11px;
+  padding: 15px;
+  margin: 9px 0;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  background: #1768d5;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+button:active, .upload:active { opacity: .8; transform: scale(0.99); }
+button.secondary { background: #245078; }
+button.speak { background: #087d68; }
+
+input[type=file] { display: none; }
+
+#preview {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 10px;
+  display: none;
+  background: #071426;
+  margin-top: 12px;
+}
+
+.status {
+  color: #a9c8e8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.result {
+  background: #091b30;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.signal-box {
+  background: #091b30;
+  border: 1px solid #31577e;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.signal-badge {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 10px;
+  margin: 6px 0 12px;
+  background: #1b3654;
+  color: #dceeff;
+}
+
+.signal-buy {
+  background: rgba(34, 199, 140, 0.2);
+  border: 1px solid #22c78c;
+  color: #4af0b4;
+}
+
+.signal-sell {
+  background: rgba(239, 83, 80, 0.2);
+  border: 1px solid #ef5350;
+  color: #ff7b78;
+}
+
+.signal-wait {
+  background: rgba(245, 176, 65, 0.2);
+  border: 1px solid #f5b041;
+  color: #ffd07b;
+}
+
+.winrate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.value {
+  font-size: 26px;
+  color: #63bdff;
+  font-weight: bold;
+}
+
+.bar {
+  background: #29415b;
+  height: 11px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+#winRateBar {
+  background: #22c78c;
+  height: 100%;
+  width: 0%;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+#confidenceBar {
+  background: #63bdff;
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.reason-list {
+  text-align: left;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #c7e0f9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  color: white;
+  background: #071426;
+  border: 1px solid #31577e;
+  border-radius: 9px;
+  padding: 10px;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer {
+  text-align: center;
+  color: #8faecc;
+  font-size: 11px;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="logo">🤖</div>
+    <h1>QUỐC CƯỜNG BOT</h1>
+    <div class="subtitle">ĐỌC MUA BÁN & TỶ LỆ THẮNG BIỂU ĐỒ</div>
+  </header>
+
+  <div id="installTip" class="install-tip">
+    📲 <b>Mẹo cài thành App iPhone:</b> Bấm nút <b>Chia sẻ</b> ở dưới Safari → chọn <b>Thêm vào MH chính</b>.
+  </div>
+
+  <section class="panel">
+    <h3>📷 CHỌN ẢNH BIỂU ĐỒ</h3>
+
+    <label class="upload" for="gallery">🖼️ CHỌN ẢNH TỪ THƯ VIỆN</label>
+    <input id="gallery" type="file" accept="image/*">
+
+    <label class="upload" for="camera">📸 MỞ CAMERA CHỤP ẢNH</label>
+    <input id="camera" type="file" accept="image/*" capture="environment">
+
+    <img id="preview" alt="Ảnh biểu đồ">
+
+    <button id="analyzeBtn" onclick="analyze()">🔍 ĐỌC MUA BÁN & PHÂN TÍCH</button>
+    <div id="status" class="status">Chưa có ảnh được chọn.</div>
+  </section>
+
+  <section class="panel">
+    <h3>📈 TÍN HIỆU MUA / BÁN & TỶ LỆ THẮNG</h3>
+
+    <div class="signal-box">
+      <div class="status">Tín hiệu phân tích từ ảnh</div>
+      <div id="signalBadge" class="signal-badge">CHỜ PHÂN TÍCH</div>
+
+      <div class="winrate-row">
+        <span class="status">🎯 Tỷ lệ thắng ước tính:</span>
+        <span class="value" id="winRate">--%</span>
+      </div>
+      <div class="bar"><div id="winRateBar"></div></div>
+      <div class="status" id="buySellRatio">Mua: --% · Bán: --%</div>
+
+      <ul id="signalReasons" class="reason-list">
+        <li>Hãy chọn ảnh biểu đồ nến rõ nét để bot đọc tín hiệu.</li>
+      </ul>
+    </div>
+
+    <div class="result">
+      <div>🟢 Điểm ảnh nến xanh: <b id="green">--</b></div>
+      <div>🔴 Điểm ảnh nến đỏ: <b id="red">--</b></div>
+      <div>🔍 Độ tin cậy đọc chữ (OCR): <b id="confidence">--%</b> · <b id="quality">--</b></div>
+      <div class="bar" style="margin-top:6px;"><div id="confidenceBar"></div></div>
+    </div>
+
+    <p class="status" style="margin:10px 0 0;">
+      ⚠️ <i>Lưu ý: Tín hiệu Mua/Bán và Tỷ lệ thắng là ước tính kỹ thuật dựa trên màu nến, độ dốc biểu đồ và chữ trên ảnh (chỉ mang tính tham khảo).</i>
+    </p>
+  </section>
+
+  <section class="panel">
+    <h3>📝 KẾT QUẢ TỔNG HỢP & GIỌNG NÓI</h3>
+    <textarea id="output" placeholder="Kết quả Mua/Bán, tỷ lệ thắng và nội dung đọc được sẽ hiển thị ở đây..."></textarea>
+
+    <button class="speak" onclick="speakResult()">🔊 ĐỌC KẾT QUẢ MUA BÁN</button>
+    <button class="secondary" onclick="copyResult()">📋 SAO CHÉP KẾT QUẢ</button>
+  </section>
+
+  <div class="footer">QUỐC CƯỜNG BOT · MOBILE APP</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(console.error);
+  });
+}
+
+const isStandalone = window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
+if (!isStandalone && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  document.getElementById("installTip").style.display = "block";
+}
+
+let selectedImage = null;
+let currentObjectUrl = null;
+let isAnalyzing = false;
+
+const gallery = document.getElementById("gallery");
+const camera = document.getElementById("camera");
+const preview = document.getElementById("preview");
+const statusBox = document.getElementById("status");
+const output = document.getElementById("output");
+const analyzeBtn = document.getElementById("analyzeBtn");
+
+function resetResults() {
+  output.value = "";
+  document.getElementById("confidence").innerText = "--%";
+  document.getElementById("confidenceBar").style.width = "0%";
+  document.getElementById("green").innerText = "--";
+  document.getElementById("red").innerText = "--";
+  document.getElementById("quality").innerText = "--";
+
+  const badge = document.getElementById("signalBadge");
+  badge.className = "signal-badge";
+  badge.innerText = "SẴN SÀNG";
+
+  document.getElementById("winRate").innerText = "--%";
+  document.getElementById("winRate").style.color = "#63bdff";
+  document.getElementById("winRateBar").style.width = "0%";
+  document.getElementById("buySellRatio").innerText = "Mua: --% · Bán: --%";
+  document.getElementById("signalReasons").innerHTML = "<li>Nhấn \"ĐỌC MUA BÁN & PHÂN TÍCH\" để xem kết quả.</li>";
+}
+
+function loadImage(file) {
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Vui lòng chọn một ảnh.");
+    return;
+  }
+  if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+
+  selectedImage = file;
+  currentObjectUrl = URL.createObjectURL(file);
+  preview.src = currentObjectUrl;
+  preview.style.display = "block";
+  statusBox.innerText = "Ảnh đã sẵn sàng để phân tích.";
+  resetResults();
+}
+
+gallery.addEventListener("change", e => loadImage(e.target.files[0]));
+camera.addEventListener("change", e => loadImage(e.target.files[0]));
+
+function rgbToHsv(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  let h = 0;
+  const s = max === 0 ? 0 : d / max;
+  const v = max;
+
+  if (d !== 0) {
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if (max === g) h = ((b - r) / d + 2) * 60;
+    else h = ((r - g) / d + 4) * 60;
+  }
+  return { h, s, v };
+}
+
+// Phân tích vùng nến, màu sắc và độ dốc giá (trái -> phải)
+function inspectChart(img) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  const scale = Math.min(1, 500 / img.width);
+  const w = Math.round(img.width * scale);
+  const h = Math.round(img.height * scale);
+  canvas.width = w;
+  canvas.height = h;
+  ctx.drawImage(img, 0, 0, w, h);
+
+  const data = ctx.getImageData(0, 0, w, h).data;
+
+  let green = 0, red = 0;
+  let rightGreen = 0, rightRed = 0;
+  let leftYsum = 0, leftCount = 0;
+  let rightYsum = 0, rightCount = 0;
+
+  const xMin = Math.floor(w * 0.05);
+  const xMax = Math.floor(w * 0.85); // bỏ cột giá bên phải
+  const yMin = Math.floor(h * 0.08);
+  const yMax = Math.floor(h * 0.90);
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const { h: hue, s, v } = rgbToHsv(data[i], data[i + 1], data[i + 2]);
+
+      if (s > 0.25 && v > 0.2) {
+        const isGreen = hue >= 85 && hue <= 178;
+        const isRed = hue <= 22 || hue >= 338;
+
+        if (isGreen) green++;
+        else if (isRed) red++;
+
+        if ((isGreen || isRed) && x >= xMin && x <= xMax && y >= yMin && y <= yMax) {
+          if (x < w * 0.45) {
+            leftYsum += y;
+            leftCount++;
+          } else {
+            rightYsum += y;
+            rightCount++;
+            if (x >= w * 0.55) {
+              if (isGreen) rightGreen++;
+              if (isRed) rightRed++;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return { green, red, rightGreen, rightRed, leftYsum, leftCount, rightYsum, rightCount, height: h };
+}
+
+function calculateTradeSignal(chart, ocrText) {
+  const totalColor = chart.green + chart.red;
+  if (totalColor < 40) {
+    return {
+      type: "UNKNOWN",
+      label: "CHƯA RÕ BIỂU ĐỒ",
+      winRate: 0,
+      buyPct: 50,
+      sellPct: 50,
+      reasons: ["Không nhận diện đủ vùng nến xanh/đỏ trên ảnh. Hãy chụp rõ khung biểu đồ."]
+    };
+  }
+
+  const reasons = [];
+  let bullScore = 50;
+
+  // 1. Tỷ lệ tổng màu xanh/đỏ (±15 điểm)
+  const greenPct = (chart.green / totalColor) * 100;
+  bullScore += ((greenPct - 50) / 50) * 15;
+
+  // 2. Lực nến gần nhất bên phải (±20 điểm)
+  const recentTotal = chart.rightGreen + chart.rightRed;
+  const recentGreenPct = recentTotal > 10 ? (chart.rightGreen / recentTotal) * 100 : greenPct;
+  bullScore += ((recentGreenPct - 50) / 50) * 20;
+
+  if (recentGreenPct >= 58) {
+    reasons.push(`Cụm nến gần nhất nghiêng về phe MUA (${Math.round(recentGreenPct)}% nến xanh).`);
+  } else if (recentGreenPct <= 42) {
+    reasons.push(`Cụm nến gần nhất nghiêng về phe BÁN (${Math.round(100 - recentGreenPct)}% nến đỏ).`);
+  } else {
+    reasons.push("Cụm nến gần nhất đang giằng co cân bằng giữa Xanh và Đỏ.");
+  }
+
+  // 3. Độ dốc xu hướng từ trái sang phải (±15 điểm)
+  if (chart.leftCount > 10 && chart.rightCount > 10) {
+    const leftAvgY = chart.leftYsum / chart.leftCount;
+    const rightAvgY = chart.rightYsum / chart.rightCount;
+    const yDiffRatio = (leftAvgY - rightAvgY) / chart.height; // > 0 nghĩa là giá đi lên
+    const slopeScore = Math.max(-15, Math.min(15, yDiffRatio * 80));
+    bullScore += slopeScore;
+
+    if (slopeScore > 3.5) {
+      reasons.push("Xu hướng đường giá đang dốc đi lên từ trái sang phải.");
+    } else if (slopeScore < -3.5) {
+      reasons.push("Xu hướng đường giá đang dốc đi xuống từ trái sang phải.");
+    } else {
+      reasons.push("Độ dốc biểu đồ đang đi ngang (Sideway).");
+    }
+  }
+
+  // 4. Manh mối từ chữ OCR (BUY/SELL/RSI)
+  const upper = ocrText.toUpperCase();
+  const hasBuyWord = /\b(BUY|LONG|STRONG BUY|CALL|MUA)\b/.test(upper);
+  const hasSellWord = /\b(SELL|SHORT|STRONG SELL|PUT|BÁN)\b/.test(upper);
+
+  if (hasBuyWord && !hasSellWord) {
+    bullScore += 8;
+    reasons.push("Phát hiện từ khóa tín hiệu MUA/LONG trên ảnh.");
+  } else if (hasSellWord && !hasBuyWord) {
+    bullScore -= 8;
+    reasons.push("Phát hiện từ khóa tín hiệu BÁN/SHORT trên ảnh.");
+  }
+
+  const rsiMatch = upper.match(/RSI[^\d]{0,12}(\d{1,2}(?:[.,]\d+)?)/);
+  if (rsiMatch) {
+    const rsi = parseFloat(rsiMatch[1].replace(",", "."));
+    if (!isNaN(rsi) && rsi > 0 && rsi <= 100) {
+      if (rsi <= 32) {
+        bullScore += 6;
+        reasons.push(`Đọc được RSI ≈ ${rsi} (vùng quá bán, dễ hồi tăng).`);
+      } else if (rsi >= 68) {
+        bullScore -= 6;
+        reasons.push(`Đọc được RSI ≈ ${rsi} (vùng quá mua, dễ điều chỉnh giảm).`);
+      } else {
+        reasons.push(`Đọc được chỉ số RSI ≈ ${rsi} (vùng trung tính).`);
+      }
+    }
+  }
+
+  bullScore = Math.max(12, Math.min(88, Math.round(bullScore)));
+  const bearScore = 100 - bullScore;
+
+  let type, label, winRate;
+  if (bullScore >= 57) {
+    type = "BUY";
+    label = "🟢 NÊN MUA (BUY)";
+    winRate = Math.min(86, bullScore);
+  } else if (bullScore <= 43) {
+    type = "SELL";
+    label = "🔴 NÊN BÁN (SELL)";
+    winRate = Math.min(86, bearScore);
+  } else {
+    type = "WAIT";
+    label = "🟡 CHỜ / ĐI NGANG";
+    winRate = Math.max(bullScore, bearScore);
+  }
+
+  return { type, label, winRate, buyPct: bullScore, sellPct: bearScore, reasons };
+}
+
+function preprocessForOCR(img) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  const minWidth = 1000;
+  const scale = img.width < minWidth ? Math.min(2, minWidth / img.width) : 1;
+  canvas.width = Math.round(img.width * scale);
+  canvas.height = Math.round(img.height * scale);
+
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const data = imgData.data;
+
+  let brightnessSum = 0;
+  for (let i = 0; i < data.length; i += 16) {
+    brightnessSum += (data[i] + data[i + 1] + data[i + 2]) / 3;
+  }
+  const isDarkBg = (brightnessSum / (data.length / 16)) < 120;
+
+  for (let i = 0; i < data.length; i += 4) {
+    let gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    if (isDarkBg) gray = 255 - gray;
+    data[i] = data[i + 1] = data[i + 2] = gray;
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  return canvas;
+}
+
+function loadImageElement(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+async function analyze() {
+  if (isAnalyzing) return;
+  if (!selectedImage) {
+    alert("Bạn hãy chọn hoặc chụp ảnh trước.");
+    return;
+  }
+  if (!window.Tesseract) {
+    alert("Không tải được thư viện OCR. Hãy kiểm tra Internet.");
+    return;
+  }
+
+  isAnalyzing = true;
+  analyzeBtn.disabled = true;
+  analyzeBtn.style.opacity = "0.6";
+  statusBox.innerText = "Đang đọc biểu đồ và chữ trên ảnh...";
+  output.value = "Đang xử lý...";
+
+  try {
+    const img = await loadImageElement(preview.src);
+    const chartData = inspectChart(img);
+    const ocrCanvas = preprocessForOCR(img);
+
+    const result = await Tesseract.recognize(
+      ocrCanvas,
+      "eng+vie",
+      {
+        logger: message => {
+          if (message.status) {
+            statusBox.innerText =
+              message.status + " " + Math.round((message.progress || 0) * 100) + "%";
+          }
+        }
+      }
+    );
+
+    const rawText = result.data.text.trim();
+    const confidence = Math.max(0, Math.min(100, Math.round(result.data.confidence)));
+    const signal = calculateTradeSignal(chartData, rawText);
+
+    // Cập nhật giao diện Mua/Bán & Tỷ lệ thắng
+    const badge = document.getElementById("signalBadge");
+    badge.innerText = signal.label;
+    badge.className = "signal-badge " + (
+      signal.type === "BUY" ? "signal-buy" :
+      signal.type === "SELL" ? "signal-sell" :
+      signal.type === "WAIT" ? "signal-wait" : ""
+    );
+
+    const winRateEl = document.getElementById("winRate");
+    const winBarEl = document.getElementById("winRateBar");
+
+    if (signal.type === "UNKNOWN") {
+      winRateEl.innerText = "--%";
+      winRateEl.style.color = "#63bdff";
+      winBarEl.style.width = "0%";
+      document.getElementById("buySellRatio").innerText = "Không đủ dữ liệu nến";
+    } else {
+      winRateEl.innerText = signal.winRate + "%";
+      winRateEl.style.color =
+        signal.type === "BUY" ? "#4af0b4" :
+        signal.type === "SELL" ? "#ff7b78" : "#ffd07b";
+      winBarEl.style.width = signal.winRate + "%";
+      winBarEl.style.background =
+        signal.type === "BUY" ? "#22c78c" :
+        signal.type === "SELL" ? "#ef5350" : "#f5b041";
+      document.getElementById("buySellRatio").innerText =
+        `Lực Mua: ${signal.buyPct}% · Lực Bán: ${signal.sellPct}%`;
+    }
+
+    document.getElementById("signalReasons").innerHTML =
+      signal.reasons.map(r => `<li>${r}</li>`).join("");
+
+    // Cập nhật thông số OCR & điểm màu
+    document.getElementById("green").innerText = chartData.green.toLocaleString("vi-VN");
+    document.getElementById("red").innerText = chartData.red.toLocaleString("vi-VN");
+    document.getElementById("confidence").innerText = confidence + "%";
+    document.getElementById("confidenceBar").style.width = confidence + "%";
+    document.getElementById("quality").innerText =
+      confidence >= 75 ? "Khá rõ" : confidence >= 45 ? "Trung bình" : "Khó đọc";
+
+    // Tạo nội dung tổng hợp để đọc giọng nói
+    const plainLabel = signal.label.replace(/🟢|🔴|🟡/g, "").trim();
+    const summaryText = signal.type === "UNKNOWN"
+      ? `Chưa nhận diện rõ biểu đồ mua bán. ${signal.reasons[0]}`
+      : `Kết quả phân tích: ${plainLabel}. Tỷ lệ thắng ước tính ${signal.winRate} phần trăm. Lực mua ${signal.buyPct} phần trăm, lực bán ${signal.sellPct} phần trăm. ${signal.reasons.join(" ")}`;
+
+    output.value = summaryText + (rawText ? `\n\n--- CHỮ ĐỌC ĐƯỢC TRÊN ẢNH ---\n${rawText}` : "");
+    statusBox.innerText = "Đã hoàn thành phân tích Mua/Bán.";
+  } catch (error) {
+    console.error(error);
+    statusBox.innerText = "Có lỗi khi phân tích. Hãy thử ảnh khác hoặc kiểm tra Internet.";
+    output.value = "";
+  } finally {
+    isAnalyzing = false;
+    analyzeBtn.disabled = false;
+    analyzeBtn.style.opacity = "1";
+  }
+}
+
+function speakResult() {
+  const text = output.value.trim();
+  if (!text) {
+    alert("Chưa có nội dung để đọc.");
+    return;
+  }
+  if (!("speechSynthesis" in window)) {
+    alert("Trình duyệt không hỗ trợ đọc giọng nói.");
+    return;
+  }
+
+  // Chỉ đọc phần tóm tắt Mua/Bán và Tỷ lệ thắng cho gọn, bỏ phần chữ OCR dài phía dưới
+  const mainPart = text.split("--- CHỮ ĐỌC ĐƯỢC TRÊN ẢNH ---")[0]
+    .replace(/🟢|🔴|🟡|📌|🎯|📊/g, "")
+    .trim();
+
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(mainPart || text);
+  speech.lang = "vi-VN";
+  speech.rate = 0.95;
+  speechSynthesis.speak(speech);
+}
+
+async function copyResult() {
+  if (!output.value.trim()) {
+    alert("Chưa có nội dung để sao chép.");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(output.value);
+    alert("Đã sao chép kết quả.");
+  } catch {
+    output.focus();
+    output.select();
+    output.setSelectionRange(0, 99999);
+    document.execCommand("copy");
+    alert("Đã sao chép kết quả.");
+  }
+}
+</script>
+
+</body>
+</html>
